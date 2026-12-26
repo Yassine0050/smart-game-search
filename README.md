@@ -16,14 +16,35 @@ The demo catalogue contains 11 games.
 
 Python, FastAPI, Sentence Transformers, PyTorch (ResNet50), HTML, CSS and JavaScript.
 
+## Structure
+
+```
+backend/main.py    API and search logic
+frontend           web interface
+data               game catalogue and images
+run.py             starts the server
+```
+
 ## Run the project
 
-The code is in the repository's ZIP archive. Once extracted:
+You need Python 3.
 
 ```bash
-cd smart_game_search
+git clone https://github.com/Yassine0050/smart-game-search.git
+cd smart-game-search
 pip install -r requirements.txt
 python run.py
 ```
 
 The app opens on http://localhost:8000 and the API documentation on http://localhost:8000/docs. The models are downloaded on first launch.
+
+## API
+
+| Method | Route | Description |
+|---|---|---|
+| GET | `/api/health` | Server and model status |
+| POST | `/api/search/text` | Search by description |
+| POST | `/api/search/image` | Search by image (in progress) |
+| POST | `/api/search/combined` | Search by text and image (in progress) |
+| GET | `/api/games` | List all games |
+| GET | `/api/games/{id}` | Details of one game |

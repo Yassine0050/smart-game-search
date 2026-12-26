@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Métadonnées de base -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Titre de la page -->
+  <title>Smart Game Search – AI Engine</title>
+
+  <!-- Favicon (icône de l’onglet) -->
+  <link rel="icon" type="image/svg+xml" 
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'><text y='32' font-size='32'>🎮</text></svg>">
+
+  <!-- Polices Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Feuille de style locale -->
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">🎮</div>
+    <span>GameSearchAI</span>
+    <span class="nav-badge">AI POWERED</span>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link active" href="#search">Recherche</a>
+    <a class="nav-link" href="#pipeline">Pipeline</a>
+    <a class="nav-link" href="#tech">Tech</a>
+  </div>
+  <div id="statusDot" class="status-dot loading" title="Connexion au serveur..."></div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="home">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-glow g1"></div>
+  <div class="hero-glow g2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        ResNet50 · BERT · Cosine Similarity
+      </div>
+      <h1 class="hero-title">
+        Trouve des jeux<br>
+        <span class="gradient-text">par image ou texte</span>
+      </h1>
+      <p class="hero-desc">
+        Upload une capture d'écran ou décris ce que tu cherches.
+        Notre IA identifie instantanément les jeux les plus similaires parmi une base de <strong>55+ titres</strong>.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-cta" onclick="smoothScroll('#search')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Commencer la recherche
+        </button>
+        <button class="btn-ghost" onclick="smoothScroll('#pipeline')">
+          Voir le pipeline ↓
+        </button>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric"><span class="metric-val">55+</span><span class="metric-label">Jeux</span></div>
+        <div class="metric-div"></div>
+        <div class="metric"><span class="metric-val">ResNet50</span><span class="metric-label">Image AI</span></div>
+        <div class="metric-div"></div>
+        <div class="metric"><span class="metric-val">BERT</span><span class="metric-label">Text AI</span></div>
+        <div class="metric-div"></div>
+        <div class="metric"><span class="metric-val">&lt;1s</span><span class="metric-label">Résultat</span></div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="floating-card">
+        <div class="fc-header">
+          <div class="fc-dots">
+            <span style="background:#ff5f57"></span>
+            <span style="background:#febc2e"></span>
+            <span style="background:#28c840"></span>
+          </div>
+          <span class="fc-title">quick_search.py</span>
+        </div>
+        <div class="fc-code">
+          <div class="code-line"><span class="c-kw">from</span> <span class="c-mod">game_search</span> <span class="c-kw">import</span> SearchEngine</div>
+          <div class="code-line"></div>
+          <div class="code-line"><span class="c-cm"># Initialiser le moteur IA</span></div>
+          <div class="code-line"><span class="c-var">engine</span> = SearchEngine()</div>
+          <div class="code-line"></div>
+          <div class="code-line"><span class="c-cm"># Recherche par image</span></div>
+          <div class="code-line"><span class="c-var">results</span> = <span class="c-var">engine</span>.<span class="c-fn">search_image</span>(</div>
+          <div class="code-line">&nbsp;&nbsp;<span class="c-str">"screenshot.jpg"</span></div>
+          <div class="code-line">)</div>
+          <div class="code-line"></div>
+          <div class="code-line"><span class="c-cm"># Recherche par texte</span></div>
+          <div class="code-line"><span class="c-var">results</span> = <span class="c-var">engine</span>.<span class="c-fn">search_text</span>(</div>
+          <div class="code-line">&nbsp;&nbsp;<span class="c-str">"open world dark RPG"</span></div>
+          <div class="code-line">)</div>
+          <div class="code-line"></div>
+          <div class="code-line"><span class="c-cm"># → Top 6 jeux similaires</span></div>
+          <div class="code-line"><span class="c-cm"># → Scores de similarité</span></div>
+        </div>
+        <div class="fc-result">
+          <span class="result-icon">✅</span>
+          <span>Top 6 results — <span class="c-val">127ms</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SEARCH ENGINE ─── -->
+<section class="search-section" id="search">
+  <div class="section-header">
+    <div class="section-tag">🔍 Moteur de Recherche</div>
+    <h2 class="section-title">Recherche IA</h2>
+    <p class="section-sub">Choisissez votre mode de recherche et découvrez des jeux similaires en un instant.</p>
+  </div>
+
+  <div class="search-card">
+    <!-- Tabs -->
+    <div class="tabs-bar">
+      <button class="stab active" id="tab-image" onclick="switchMode('image')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+        Image
+      </button>
+      <button class="stab" id="tab-text" onclick="switchMode('text')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Texte
+      </button>
+      <button class="stab" id="tab-combined" onclick="switchMode('combined')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Combiné
+      </button>
+    </div>
+
+    <!-- IMAGE PANEL -->
+    <div class="spanel active" id="panel-image">
+      <div class="upload-zone" id="dropZone"
+        ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)"
+        onclick="document.getElementById('fileInput').click()">
+        <div class="uz-icon">🖼</div>
+        <div class="uz-title">Glisse une capture d'écran ici</div>
+        <div class="uz-sub">PNG · JPG · WEBP — jusqu'à 20MB</div>
+        <div class="uz-hint">ResNet50 analysera les caractéristiques visuelles</div>
+        <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="onFileSelect(this)">
+      </div>
+      <img id="imgPreview" class="img-preview" alt="Aperçu">
+      <div class="img-preview-info" id="imgInfo" style="display:none"></div>
+    </div>
+
+    <!-- TEXT PANEL -->
+    <div class="spanel" id="panel-text">
+      <div class="text-panel-inner">
+        <label class="input-label">Décris le type de jeu que tu cherches</label>
+        <textarea class="search-textarea" id="textQuery"
+          placeholder="Exemples :&#10;• open world dark fantasy RPG&#10;• survival horror with psychological elements&#10;• fast-paced sci-fi shooter&#10;• relaxing farming simulation"></textarea>
+        <div class="chips-label">Suggestions rapides :</div>
+        <div class="chips">
+          <button class="chip" onclick="useChip(this)">open world RPG</button>
+          <button class="chip" onclick="useChip(this)">survival horror</button>
+          <button class="chip" onclick="useChip(this)">souls-like difficult</button>
+          <button class="chip" onclick="useChip(this)">sci-fi space exploration</button>
+          <button class="chip" onclick="useChip(this)">indie platformer</button>
+          <button class="chip" onclick="useChip(this)">dark gothic atmosphere</button>
+          <button class="chip" onclick="useChip(this)">multiplayer co-op</button>
+          <button class="chip" onclick="useChip(this)">relaxing simulation</button>
+          <button class="chip" onclick="useChip(this)">story driven emotional</button>
+          <button class="chip" onclick="useChip(this)">stealth action</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMBINED PANEL -->
+    <div class="spanel" id="panel-combined">
+      <div class="combined-inner">
+        <div class="combined-col">
+          <div class="combined-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            Image (optionnel)
+          </div>
+          <div class="upload-zone mini" onclick="document.getElementById('fileInputC').click()">
+            <div class="uz-icon" style="font-size:1.8rem">📂</div>
+            <div class="uz-title" style="font-size:0.88rem">Choisir une image</div>
+            <input type="file" id="fileInputC" accept="image/*" style="display:none" onchange="onFileSelectC(this)">
+          </div>
+          <img id="imgPreviewC" class="img-preview small" alt="">
+        </div>
+        <div class="combined-sep">+</div>
+        <div class="combined-col">
+          <div class="combined-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Texte (optionnel)
+          </div>
+          <textarea class="search-textarea small" id="textQueryC" placeholder="ex: dark fantasy open world with magic..."></textarea>
+        </div>
+      </div>
+      <div class="weight-control">
+        <span>Image</span>
+        <input type="range" id="weightSlider" min="0" max="100" value="50" class="slider">
+        <span>Texte</span>
+        <span class="weight-val" id="weightVal">50/50</span>
+      </div>
+    </div>
+
+    <!-- Search button -->
+    <button class="search-btn" id="searchBtn" onclick="runSearch()">
+      <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span class="btn-spinner" id="btnSpinner"></span>
+      <span id="btnText">Rechercher des jeux similaires</span>
+    </button>
+  </div>
+</section>
+
+<!-- ─── RESULTS ─── -->
+<section class="results-section" id="resultsSection" style="display:none">
+  <div class="results-meta" id="resultsMeta"></div>
+  <div class="results-grid" id="resultsGrid"></div>
+</section>
+
+<!-- ─── PIPELINE ─── -->
+<section class="pipeline-section" id="pipeline">
+  <div class="section-header">
+    <div class="section-tag">⚡ Architecture</div>
+    <h2 class="section-title">Pipeline IA</h2>
+    <p class="section-sub">5 étapes, de l'entrée utilisateur aux résultats similaires.</p>
+  </div>
+  <div class="pipeline">
+    <div class="pipe-step">
+      <div class="pipe-icon" style="background:rgba(255,107,107,0.15); color:#ff6b6b;">📥</div>
+      <div class="pipe-num">01</div>
+      <div class="pipe-title">Input</div>
+      <div class="pipe-desc">Image (screenshot) ou texte (description) de l'utilisateur</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-icon" style="background:rgba(108,99,255,0.15); color:#6c63ff;">🧠</div>
+      <div class="pipe-num">02</div>
+      <div class="pipe-title">Extraction</div>
+      <div class="pipe-desc">ResNet50 (image) ou BERT (texte) extraient les features</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-icon" style="background:rgba(255,215,0,0.12); color:#ffd700;">📊</div>
+      <div class="pipe-num">03</div>
+      <div class="pipe-title">Vecteur</div>
+      <div class="pipe-desc">2048 dimensions (image) ou 384 dimensions (texte)</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-icon" style="background:rgba(0,212,170,0.15); color:#00d4aa;">📐</div>
+      <div class="pipe-num">04</div>
+      <div class="pipe-title">Similarité</div>
+      <div class="pipe-desc">Cosine similarity vs tous les vecteurs de la base</div>
+    </div>
+    <div class="pipe-arrow">→</div>
+    <div class="pipe-step">
+      <div class="pipe-icon" style="background:rgba(108,99,255,0.15); color:#6c63ff;">🏆</div>
+      <div class="pipe-num">05</div>
+      <div class="pipe-title">Résultats</div>
+      <div class="pipe-desc">Top 6 jeux classés par score de similarité décroissant</div>
+    </div>
+  </div>
+  <!-- Formula -->
+  <div class="formula-card">
+    <div class="formula-label">Cosine Similarity Formula :</div>
+    <div class="formula-math">similarity(A, B) = (A · B) / (‖A‖ × ‖B‖)</div>
+    <div class="formula-range">Valeur entre <strong>0.0</strong> (aucune ressemblance) et <strong>1.0</strong> (identique)</div>
+  </div>
+</section>
+
+<!-- ─── TECH STACK ─── -->
+<section class="tech-section" id="tech">
+  <div class="section-header">
+    <div class="section-tag">🛠 Technologies</div>
+    <h2 class="section-title">Stack Technique</h2>
+  </div>
+  <div class="tech-grid">
+    <div class="tech-card accent">
+      <div class="tech-icon-big">🧬</div>
+      <div class="tech-info">
+        <div class="tech-name">ResNet50</div>
+        <div class="tech-ver">PyTorch · ImageNet</div>
+        <div class="tech-desc">Réseau convolutif 50 couches. Extrait un vecteur de 2048 dimensions représentant les caractéristiques visuelles d'une image.</div>
+      </div>
+    </div>
+    <div class="tech-card accent2">
+      <div class="tech-icon-big">📖</div>
+      <div class="tech-info">
+        <div class="tech-name">BERT</div>
+        <div class="tech-ver">sentence-transformers/all-MiniLM-L6-v2</div>
+        <div class="tech-desc">Transformeur bidirectionnel. Encode une description textuelle en vecteur de 384 dimensions capturant le sens sémantique.</div>
+      </div>
+    </div>
+    <div class="tech-card gold">
+      <div class="tech-icon-big">📐</div>
+      <div class="tech-info">
+        <div class="tech-name">Cosine Similarity</div>
+        <div class="tech-ver">NumPy · scikit-learn</div>
+        <div class="tech-desc">Mesure l'angle entre deux vecteurs. Plus l'angle est petit (score proche de 1.0), plus les jeux sont similaires.</div>
+      </div>
+    </div>
+    <div class="tech-card red">
+      <div class="tech-icon-big">⚡</div>
+      <div class="tech-info">
+        <div class="tech-name">FastAPI</div>
+        <div class="tech-ver">Python 3.10+ · Uvicorn</div>
+        <div class="tech-desc">Framework REST API Python ultra-rapide. Gère les uploads d'images, requêtes texte et renvoie les résultats JSON.</div>
+      </div>
+    </div>
+    <div class="tech-card blue">
+      <div class="tech-icon-big">🗄</div>
+      <div class="tech-info">
+        <div class="tech-name">Base vectorielle</div>
+        <div class="tech-ver">JSON · NumPy Arrays</div>
+        <div class="tech-desc">55 jeux avec vecteurs pré-calculés au démarrage. Prêt pour migration vers FAISS pour des millions de jeux.</div>
+      </div>
+    </div>
+    <div class="tech-card purple">
+      <div class="tech-icon-big">🌐</div>
+      <div class="tech-info">
+        <div class="tech-name">Frontend</div>
+        <div class="tech-ver">HTML · CSS · Vanilla JS</div>
+        <div class="tech-desc">Interface dark mode premium. Drag & drop, aperçu image, chips de suggestions, barres de similarité animées.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">🎮 <strong>Smart Game Search Engine</strong></div>
+    <div class="footer-info">Projet Universitaire 2024–2025 · ResNet50 + BERT + FastAPI</div>
+    <div class="footer-api">
+      <a href="/docs" target="_blank" class="api-link">📄 Swagger Docs</a>
+      <a href="/redoc" target="_blank" class="api-link">📘 ReDoc</a>
+      <a href="/api/health" target="_blank" class="api-link">💚 Health Check</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── GAME MODAL ─── -->
+<div class="modal-bg" id="modalBg" onclick="closeModal()">
+  <div class="modal-box" id="modalBox" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
